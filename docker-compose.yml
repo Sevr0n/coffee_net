@@ -1,0 +1,25 @@
+﻿services:
+  postgres:
+    image: pg_coffee-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "15432:5432"
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+
+  coffeeapi:
+    build: .
+    ports:
+      - "8082:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=coffee;Username=coffee;Password=634138170
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
