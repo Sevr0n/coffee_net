@@ -1,26 +1,25 @@
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS base
-USER $APP_UID
-WORKDIR /app
-EXPOSE 8080
-
-
-# This stage is used to build the service project
+# Build stage
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["coffee_net.csproj", "."]
 RUN dotnet restore "./coffee_net.csproj"
 COPY . .
-WORKDIR "/src/."
-RUN dotnet build "./coffee_net.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet publish "./coffee_net.csproj" \
+    -c $BUILD_CONFIGURATION \
+    -o /app/publish \
+    -r linux-musl-x64 \
+    --self-contained true \
+    /p:PublishTrimmed=true \
+    /p:PublishSingleFile=true \
+    /p:StripSymbols=true \
+    /p:UseAppHost=true \
+    /p:InvariantGlobalization=true
 
-# This stage is used to publish the service project to be copied to the final stage
-FROM build AS publish
-ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./coffee_net.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=true
-
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
-FROM base AS final
+# Final minimal runtime image
+FROM alpine:3.19 AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "coffee_net.dll"]
+RUN apk add --no-cache libstdc++ libgcc icu-libs
+COPY --from=build /app/publish .
+RUN chmod +x coffee_net
+ENTRYPOINT ["./coffee_net"]
