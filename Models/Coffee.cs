@@ -5,8 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace coffee_net.Models
 {
-    [RequiresUnreferencedCode("1")]
-    [JsonSerializable(typeof(Coffee))]
     [Table("coffee_type", Schema = "coffee")]
     public class Coffee
     {

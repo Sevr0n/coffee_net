@@ -1,8 +1,5 @@
 ﻿<linker>
-	<!-- Не трогаем наш проект -->
-	<assembly fullname="coffee_net" preserve="all">
-		<namespace fullname="coffee_net.Models" preserve="all"/>
-	</assembly>
+	<assembly fullname="coffee_net" preserve="all"/>
 
 	<!-- Swagger -->
 	<assembly fullname="Swashbuckle.AspNetCore.SwaggerGen" preserve="all" />
@@ -21,14 +18,10 @@
 	<assembly fullname="Npgsql.EntityFrameworkCore.PostgreSQL" preserve="all" />
 	<assembly fullname="Npgsql" preserve="all" />
 
-	<!-- Полная поддержка JSON, включая приватные метаданные -->
+	<!-- JSON + барахло-->
 	<assembly fullname="System.Text.Json" preserve="all" />
 	<assembly fullname="System.Text.Json.Serialization" preserve="all" />
 	<assembly fullname="System.Runtime.CompilerServices.Unsafe" preserve="all" />
 	<assembly fullname="System.Memory" preserve="all" />
 
-	<!-- Добавьте ваш контекст для source generation -->
-	<assembly fullname="coffee_net">
-		<type fullname="coffee_net.AppJsonContext" preserve="all" />
-	</assembly>
 </linker>

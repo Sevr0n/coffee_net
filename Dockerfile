@@ -13,9 +13,6 @@ RUN dotnet publish "coffee_net.csproj" \
     -r linux-musl-x64 \
     --self-contained true \
     /p:PublishSingleFile=true \
-    /p:PublishTrimmed=true \
-    /p:TrimmerRootDescriptorFiles=trimmer.xml \
-    /p:TrimMode=link \
     /p:InvariantGlobalization=true \
     /p:StripSymbols=true
 
