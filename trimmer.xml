@@ -1,0 +1,34 @@
+﻿<linker>
+	<!-- Не трогаем наш проект -->
+	<assembly fullname="coffee_net" preserve="all">
+		<namespace fullname="coffee_net.Models" preserve="all"/>
+	</assembly>
+
+	<!-- Swagger -->
+	<assembly fullname="Swashbuckle.AspNetCore.SwaggerGen" preserve="all" />
+	<assembly fullname="Swashbuckle.AspNetCore.SwaggerUI" preserve="all" />
+	<assembly fullname="Swashbuckle.AspNetCore.Swagger" preserve="all" />
+	<!-- MVC -->
+	<assembly fullname="Microsoft.AspNetCore.Mvc.Core" preserve="all" />
+	<assembly fullname="Microsoft.AspNetCore.Mvc.Abstractions" preserve="all" />
+	<assembly fullname="Microsoft.AspNetCore.Mvc.ApiExplorer" preserve="all" />
+	<assembly fullname="Microsoft.AspNetCore.Mvc" preserve="all" />
+	<assembly fullname="Microsoft.AspNetCore.Routing" preserve="all" />
+	
+	<!-- EF Core -->
+	<assembly fullname="Microsoft.EntityFrameworkCore" preserve="all" />
+	<assembly fullname="Microsoft.EntityFrameworkCore.Relational" preserve="all" />
+	<assembly fullname="Npgsql.EntityFrameworkCore.PostgreSQL" preserve="all" />
+	<assembly fullname="Npgsql" preserve="all" />
+
+	<!-- Полная поддержка JSON, включая приватные метаданные -->
+	<assembly fullname="System.Text.Json" preserve="all" />
+	<assembly fullname="System.Text.Json.Serialization" preserve="all" />
+	<assembly fullname="System.Runtime.CompilerServices.Unsafe" preserve="all" />
+	<assembly fullname="System.Memory" preserve="all" />
+
+	<!-- Добавьте ваш контекст для source generation -->
+	<assembly fullname="coffee_net">
+		<type fullname="coffee_net.AppJsonContext" preserve="all" />
+	</assembly>
+</linker>
